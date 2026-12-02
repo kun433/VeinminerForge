@@ -1,0 +1,24 @@
+# Build outputs
+build/
+dist/
+
+# Gradle caches
+.gradle/
+
+# Local build logs
+build-log*.txt
+
+# Local machine config (JDK paths, proxy settings) — keep per-machine
+v1.16.4/gradle.properties
+v1.21.0/gradle.properties
+
+# Bundled Gradle distributions (local only)
+tools/
+
+# Upstream reference checkout (fetched locally, not part of this repo)
+upstream/
+
+# IDE
+.idea/
+*.iml
+.vscode/

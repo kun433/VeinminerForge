@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="AGPL-3.0"
+issueTrackerURL="https://github.com/MiraculixxT/Veinminer/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Veinminer"
+authors="Miraculixx, Max Bossing (Forge 1.21.0 port)"
+description='''Mine the whole vein at the same time with a single block break. Forge port of https://github.com/MiraculixxT/Veinminer for Minecraft 1.21.'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${loader_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21,1.21.1)"
+    ordering="NONE"
+    side="BOTH"
