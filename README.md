@@ -6,8 +6,8 @@ A Forge port of [MiraculixxT/Veinminer](https://github.com/MiraculixxT/Veinminer
 
 | Version | Forge | Build | Jar |
 | --- | --- | --- | --- |
-| Minecraft 1.16.4 / 1.16.5 | 35.x | JDK 8+ (`--release 8`) | `v1.16.4/build/libs/Veinminer-1.16.4-Forge-1.0.0.jar` |
-| Minecraft 1.21 | 51.x | JDK 21+ (`--release 21`) | `v1.21.0/build/libs/Veinminer-1.21.0-Forge-1.0.0.jar` |
+| Minecraft 1.16.4 / 1.16.5 | 35.x | JDK 8+ (`--release 8`) | `v1.16.4/build/libs/Veinminer-1.16.4-Forge-1.0.1.jar` |
+| Minecraft 1.21 | 51.x | JDK 21+ (`--release 21`) | `v1.21.0/build/libs/Veinminer-1.21.0-Forge-1.0.1.jar` |
 
 Server-side only. Install the jar into the server's `mods/` folder; no client mod is required.
 

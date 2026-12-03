@@ -9,7 +9,7 @@ buildscript {
 }
 apply plugin: 'net.minecraftforge.gradle'
 
-version = '1.0.0'
+version = '1.0.1'
 group = 'de.miraculixx.veinminer'
 archivesBaseName = 'Veinminer-1.16.4-Forge'
 

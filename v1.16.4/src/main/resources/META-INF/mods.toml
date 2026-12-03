@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/MiraculixxT/Veinminer/issues"
 
 [[mods]]
 modId="veinminer"
-version="1.0.0"
+version="1.0.1"
 displayName="Veinminer"
 authors="Miraculixx, Max Bossing (Forge 1.16.4 port)"
 description='''

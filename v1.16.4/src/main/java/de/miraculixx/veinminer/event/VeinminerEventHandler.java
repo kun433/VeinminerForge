@@ -67,6 +67,10 @@ public final class VeinminerEventHandler {
             return;
         }
 
+        // Check for permission restriction (mirrors upstream `veinminer.use` check)
+        if (settings.permissionRestricted && !player.hasPermissions(2)) {
+            return;
+        }
         // Check for sneak config
         if (settings.mustSneak && !player.isCrouching()) {
             return;
@@ -128,9 +132,14 @@ public final class VeinminerEventHandler {
             return;
         }
         if (size != 0) {
-            destroyBlock(source, world, position, player, initialSource, cfg);
-            if (!player.abilities.instabuild) {
-                damageItem(item, player);
+            // Skip blocks the held tool cannot harvest (mirrors upstream canCombine);
+            // destroying them without the right tool would silently drop nothing.
+            if (!source.requiresCorrectToolForDrops() || item.isCorrectToolForDrops(source)) {
+                destroyBlock(source, world, position, player, initialSource, cfg);
+            }
+            if (!player.abilities.instabuild && damageItem(item, player)) {
+                // Tool cannot take more damage; stop the vein.
+                return;
             }
         }
         processedBlocks.add(position);
@@ -191,12 +200,20 @@ public final class VeinminerEventHandler {
             state.spawnAfterBreak(serverLevel, pos, tool);
         } else {
             Block.dropResources(state, serverLevel, pos, blockEntity, breaker, tool);
+            // Vanilla drops XP via spawnAfterBreak on ServerPlayerEntity#destroyBlock;
+            // without this call veinmined ores would never drop experience.
+            state.spawnAfterBreak(serverLevel, pos, tool);
         }
     }
 
     private static boolean damageItem(ItemStack item, PlayerEntity player) {
         if (item.isEmpty() || !item.isDamageableItem()) {
             return false;
+        }
+        // Stop the vein if the next hit would break the tool (mirrors upstream
+        // `decreaseDurability && remainingDurability <= 1` guard).
+        if (item.getDamageValue() + 1 >= item.getMaxDamage()) {
+            return true;
         }
         item.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(net.minecraft.inventory.EquipmentSlotType.MAINHAND));
         return item.isEmpty();

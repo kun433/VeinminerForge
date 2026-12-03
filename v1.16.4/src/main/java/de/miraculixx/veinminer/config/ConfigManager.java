@@ -57,13 +57,15 @@ public class ConfigManager {
     public void reload() {
         settings = loadJson(SETTINGS_FILE, VeinminerSettings.class, new VeinminerSettings());
         Set<String> loadedBlocks = loadTyped(BLOCKS_FILE, SET_TYPE);
-        veinBlocks = (loadedBlocks == null || loadedBlocks.isEmpty())
-                ? new LinkedHashSet<>(defaultOres())
-                : loadedBlocks;
+        // Only fall back to defaults when the file is missing or unreadable;
+        // an intentionally emptied file must survive /veinminer reload.
+        veinBlocks = loadedBlocks != null
+                ? loadedBlocks
+                : new LinkedHashSet<>(defaultOres());
         List<BlockGroup> loadedGroups = loadTyped(GROUPS_FILE, GROUP_LIST_TYPE);
-        groups = (loadedGroups == null || loadedGroups.isEmpty())
-                ? new ArrayList<>(java.util.Collections.singleton(new BlockGroup("Ores", defaultOres())))
-                : loadedGroups;
+        groups = loadedGroups != null
+                ? loadedGroups
+                : new ArrayList<>(java.util.Collections.singleton(new BlockGroup("Ores", defaultOres())));
     }
 
     public void save() {

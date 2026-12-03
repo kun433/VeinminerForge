@@ -6,8 +6,8 @@
 
 | 版本 | Forge | 构建 | 产物 |
 | --- | --- | --- | --- |
-| Minecraft 1.16.4 / 1.16.5 | 35.x | JDK 8+（`--release 8`） | `v1.16.4/build/libs/Veinminer-1.16.4-Forge-1.0.0.jar` |
-| Minecraft 1.21 | 51.x | JDK 21+（`--release 21`） | `v1.21.0/build/libs/Veinminer-1.21.0-Forge-1.0.0.jar` |
+| Minecraft 1.16.4 / 1.16.5 | 35.x | JDK 8+（`--release 8`） | `v1.16.4/build/libs/Veinminer-1.16.4-Forge-1.0.1.jar` |
+| Minecraft 1.21 | 51.x | JDK 21+（`--release 21`） | `v1.21.0/build/libs/Veinminer-1.21.0-Forge-1.0.1.jar` |
 
 仅服务端。把 jar 放进服务器 `mods/` 目录即可，客户端无需装模组。
 
